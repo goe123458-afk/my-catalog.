@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>NCDN - Нацтоваропроводящая система</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles_new.css" />
+  <style>
+    body { background: white; margin: 0; padding: 0; font-family: var(--font-sans); }
+    .ncdn-header { background: #008A20; padding: 15px 0; color: white; }
+    .ncdn-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+    .ncdn-logo { display:flex; align-items:center; gap:10px; font-size: 1.5rem; text-decoration: none; color: white; }
+    .ncdn-nav { background: #555; padding: 10px 0; }
+    .ncdn-nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0 20px; max-width: 1200px; margin: 0 auto; align-items:center; }
+    .ncdn-nav a { color: #f2f2f2; text-decoration: none; font-size: 0.95rem; }
+    .ncdn-nav a:hover { color: #fff; text-decoration:underline; }
+    .ncdn-banner { background: #008A20; color: white; font-size: 2rem; font-weight: bold; text-align: center; padding: 30px; border-radius: 4px; margin-top: 40px; margin-bottom: 30px; }
+    .ncdn-desc { text-align: center; font-size: 1.3rem; color: #555; margin-bottom: 50px; line-height: 1.5; }
+    .side-title { text-align: center; font-size: 1.5rem; color: #555; margin-bottom: 20px; }
+    .feature-card { border: 1px solid #eee; box-shadow: 0 5px 15px rgba(0,0,0,0.05); padding: 40px 20px; border-radius: 8px; text-align: center; color: #333; text-decoration: none; display: block; transition: 0.3s; background: white; }
+    .feature-card i { font-size: 3rem; margin-bottom: 20px; color: #333; }
+    .feature-card b { display: block; font-size: 0.8rem; color: #888; text-transform: uppercase; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <div class="ncdn-header">
+    <div class="ncdn-container">
+      <a href="index.html" class="ncdn-logo"><i class="fas fa-certificate" style="font-size:2.5rem; color: #f26522;"></i> </a>
+      <div style="flex:1; max-width:600px; margin:0 30px; display:flex;">
+         <select style="padding:10px; border:none; outline:none; border-radius:4px 0 0 4px;"><option>Товары</option></select>
+         <input type="text" placeholder="Поиск..." style="flex:1; padding:10px; border:none; outline:none;">
+         <button style="border:none; padding:10px 20px; border-radius:0 4px 4px 0; background:white; color:#333; cursor:pointer;"><i class="fas fa-search"></i></button>
+      </div>
+      <div>
+         <a href="#" style="color:white; text-decoration:none;"><i class="fas fa-shopping-cart"></i> Корзина <span class="badge-count">0</span></a>
+      </div>
+    </div>
+  </div>
+  <nav class="ncdn-nav">
+    <ul>
+      <li>
+        <span style="color:#aaa; font-size:0.85rem; margin-right:20px;">Kazakh <span style="color:#f26522;">Russian</span> English<br><span style="color:#fff;">Торговые порталы ▼</span></span>
+      </li>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="#">Каталог</a></li>
+      <li><a href="#">Новости</a></li>
+      <li><a href="#">Участники</a></li>
+      <li><a href="#">Аренда мест</a></li>
+      <li><a href="#">Кластеры</a></li>
+      <li><a href="#">Контакты</a></li>
+    </ul>
+  </nav>
+  
+  <div class="ncdn-container" style="flex-direction: column; align-items: stretch; display:block;">
+     <div class="ncdn-banner">
+        НАЦИОНАЛЬНАЯ ТОВАРОПРОВОДЯЩАЯ СИСТЕМА
+     </div>
+     <p class="ncdn-desc">
+        Найдите нужный товар или услугу, покупателя или продавца!<br>
+        Покупайте и продавайте напрямую, без комиссий и посредников.
+     </p>
+     
+     <div style="display:flex; justify-content: space-between; gap: 40px; margin-bottom: 60px;">
+        <div style="flex:1;">
+           <div class="side-title">Для покупателя</div>
+           <div style="display:flex; gap: 20px;">
+              <a href="#" class="feature-card" style="flex:1;">
+                 <i class="fas fa-bars"></i>
+                 <b>РОЗНИЧНЫЙ КАТАЛОГ</b>
+              </a>
+              <a href="#" class="feature-card" style="flex:1;">
+                 <i class="fas fa-list-ul"></i>
+                 <b>ОПТОВЫЙ КАТАЛОГ</b>
+              </a>
+              <a href="#" class="feature-card" style="flex:1;">
+                 <i class="fas fa-handshake"></i>
+                 <b>КАТАЛОГ СЕРВИСОВ</b>
+              </a>
+           </div>
+        </div>
+        
+        <div style="flex:1;">
+           <div class="side-title">Для продавца</div>
+           <div style="display:flex; gap: 20px;">
+              <a href="#" class="feature-card" style="flex:1;">
+                 <i class="fas fa-users"></i>
+                 <b>УЧАСТНИКИ СИСТЕМЫ</b>
+              </a>
+              <a href="#" class="feature-card" style="flex:1;">
+                 <i class="fas fa-network-wired"></i>
+                 <b>КЛАСТЕРЫ</b>
+              </a>
+              <a href="#" class="feature-card" style="flex:1;">
+                 <i class="fas fa-comments"></i>
+                 <b>ИНСТРУКЦИИ</b>
+              </a>
+           </div>
+        </div>
+     </div>
+  </div>
+</body>
+</html>

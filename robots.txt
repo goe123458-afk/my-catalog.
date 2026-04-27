@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /cabinet
+
+Sitemap: https://bmcsales-clone.kz/sitemap.xml

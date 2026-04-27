@@ -1,0 +1,502 @@
+
+        </div>
+        <a href="https://t.me/kdtkz" target="_blank" class="micro-link" style="text-decoration:none;"><i class="fab fa-telegram-plane"></i> TG Канал</a>
+        <div class="micro-link has-dropdown"><i class="fas fa-mobile-alt"></i> Прилож.
+          <div class="micro-dropdown" style="width: 450px; padding: 20px; background: #fff; cursor: default; right: 0; left: auto;">
+            <div style="background:#1a2638; color:#fff; text-align:center; padding:10px; font-size:1.1rem; font-weight:bold; margin:-20px -20px 15px -20px; text-transform:uppercase;">BMC Sales Mobile</div>
+            <div style="display:flex; flex-direction:column; align-items:center; border:1px solid #eee; padding:20px; background:#fafafa;">
+              <div style="font-size:0.9rem; margin-bottom:15px; color:#555;"><i class="fas fa-download"></i> Скачать мобильное приложение</div>
+              <div style="display:flex; gap:30px; align-items:center;">
+                <div style="text-align:center;">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://mobi.kdt.kz" alt="QR" style="border:5px solid #fff; box-shadow:0 0 5px rgba(0,0,0,0.1); margin-bottom:10px; width:100px; height:100px;">
+                  <div style="font-size:0.7rem; color:#777;">Сканируйте чтобы скачать</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <a href="#" style="background:#33425b; color:#fff; padding:8px 15px; border-radius:8px; text-decoration:none; display:flex; align-items:center; gap:10px;">
+                    <i class="fab fa-google-play" style="font-size:1.8rem;"></i>
+                    <div style="line-height:1.1; text-align:left;"><span style="font-size:0.6rem;text-transform:uppercase;">Доступно на</span><br><strong style="font-size:1rem;">Google Play</strong></div>
+                  </a>
+                  <a href="#" style="background:#33425b; color:#fff; padding:8px 15px; border-radius:8px; text-decoration:none; display:flex; align-items:center; gap:10px;">
+                    <i class="fab fa-apple" style="font-size:1.8rem;"></i>
+                    <div style="line-height:1.1; text-align:left;"><span style="font-size:0.6rem;text-transform:uppercase;">Скоро на</span><br><strong style="font-size:1rem;">App Store</strong></div>
+                  </a>
+                  <a href="#" style="background:#33425b; color:#fff; padding:8px 15px; border-radius:8px; text-decoration:none; display:flex; align-items:center; gap:10px;">
+                    <i class="fas fa-mobile" style="font-size:1.8rem;"></i>
+                    <div style="line-height:1.1; text-align:left;"><span style="font-size:0.6rem;text-transform:uppercase;">Скоро на</span><br><strong style="font-size:1rem;">AppGallery</strong></div>
+                  </a>
+                </div>
+              </div>
+              <div style="font-size:0.8rem; color:#888; margin-top:20px;">Найдите его в Google Play/App Store/AppGallery</div>
+            </div>
+            <div style="margin-top:20px; text-align:center; font-size:0.85rem; color:#666;">
+              Либо скачайте установочный файл:
+              <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:5px;">
+                  <a href="#" style="color:#555; text-decoration:none; display:flex; align-items:center; gap:5px;"><i class="fab fa-android"></i> .../files/android/last.apk</a>
+                  <span style="color:#999; font-size:0.8rem;">(для Android версии &gt;=7)</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <a href="#" style="color:#555; text-decoration:none; display:flex; align-items:center; gap:5px;"><i class="fab fa-android"></i> .../files/android/last-old.apk</a>
+                  <span style="color:#999; font-size:0.8rem;">(для Android версии &lt;7)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="micro-right">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+          <button class="lang-btn" data-lang="kz" onclick="setLanguage('kz')">KZ</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn theme-toggle" onclick="toggleTheme()" style="margin-left:5px;"><i class="fas fa-moon"></i></button>
+        </div>
+        <div id="auth-login-btn" class="micro-link" style="cursor: pointer;" onclick="document.getElementById('auth-login-btn').style.display='none'; document.getElementById('auth-site-link').style.display='flex'; document.getElementById('auth-cab-link').style.display='flex';"><i class="fas fa-sign-in-alt"></i> Войти</div>
+        <a id="auth-site-link" href="index.html" class="micro-link" style="display:none; text-decoration:none;"><i class="fas fa-laptop"></i> Сайт</a>
+        <a id="auth-cab-link" href="cabinet.html" class="micro-link" style="display:none; color:var(--black); font-weight:700; text-decoration:none;"><i class="fas fa-user-circle" style="font-size:1.2rem; color:#2196F3;"></i> Кабинет</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 2: MAIN ORANGE HEADER -->
+  <header class="header-main">
+    <div class="container header-inner">
+      <!-- LOGO -->
+      <a href="index.html" class="logo-area">
+        <i class="fas fa-snowflake"></i>
+        <span>BMC Sales</span>
+      </a>
+
+      <!-- SEARCH BAR -->
+      <div class="search-container" style="position:relative; overflow:visible; border:none; background:transparent;">
+        <div style="display:flex; width:100%; border-radius:50px; overflow:hidden; background:var(--white); height:45px; border: 2px solid transparent;" onfocusin="this.style.borderColor='var(--grey-500)'" onfocusout="this.style.borderColor='transparent'">
+          <select class="search-scope">
+            <option>Товары</option>
+            <option>Услуги</option>
+          </select>
+          <input type="text" id="main-search-input" class="search-input" placeholder="Поиск..." data-i18n="search_placeholder" oninput="handleSmartSearch(this.value)">
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <div id="smart-search-dropdown" class="smart-search-dropdown"></div>
+      </div>
+
+      <!-- RIGHT ICONS -->
+      <div class="header-icons">
+        <div class="h-icon-btn vseobuch-wrap" style="position:relative; cursor:pointer;" onmouseenter="this.querySelector('.vseobuch-dd').style.display='block'" onmouseleave="this.querySelector('.vseobuch-dd').style.display='none'">
+          <i class="fas fa-graduation-cap"></i>
+          <span>Всеобуч</span>
+          <div class="vseobuch-dd" style="display:none; position:absolute; top:100%; right:-50px; background:#fff; padding:30px; box-shadow:0 10px 40px rgba(0,0,0,0.15); width:500px; z-index:100; border-radius:8px; cursor:default; text-align:center;">
+            <div style="font-size:2rem; font-weight:bold; margin-bottom:10px;"><span style="color:#f26522;">BMC</span> <span style="color:#333;">Vseobuch</span></div>
+            <div style="color:#666; font-size:0.9rem; margin-bottom:25px;">Сервис автоматизации проекта "Всеобуч" на базе платформы BMC Sales</div>
+            <div style="border:1px solid #f0f0f0; border-radius:6px; padding:15px; margin-bottom:15px; font-weight:bold; color:#333; box-shadow:0 2px 10px rgba(0,0,0,0.02);">Возможности сервиса</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px;">
+              <a href="#" style="border:1px solid #f0f0f0; border-radius:6px; padding:20px 10px; color:#333; text-decoration:none; font-weight:bold; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 10px rgba(0,0,0,0.02); transition:0.3s;" onmouseover="this.style.borderColor='#f26522'" onmouseout="this.style.borderColor='#f0f0f0'">ТОРГОВЫЕ ТОЧКИ</a>
+              <a href="#" style="border:1px solid #f0f0f0; border-radius:6px; padding:20px 10px; color:#333; text-decoration:none; font-weight:bold; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 10px rgba(0,0,0,0.02); transition:0.3s;" onmouseover="this.style.borderColor='#f26522'" onmouseout="this.style.borderColor='#f0f0f0'">ТОВАРЫ</a>
+              <a href="#" style="border:1px solid #f0f0f0; border-radius:6px; padding:20px 10px; color:#333; text-decoration:none; font-weight:bold; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 10px rgba(0,0,0,0.02); transition:0.3s;" onmouseover="this.style.borderColor='#f26522'" onmouseout="this.style.borderColor='#f0f0f0'">ИНСТРУКЦИИ</a>
+            </div>
+            <div style="margin-top:20px; display:inline-flex; align-items:center; gap:10px;">
+                <span style="font-size:0.75rem; color:#888; text-align:left; line-height:1.2; width:200px;">Этот сайт использует файлы cookies... Продолжая работу, вы соглашаетесь...</span>
+                <span style="background:#2196F3; color:#fff; padding:10px 20px; border-radius:4px; font-size:0.8rem; cursor:pointer;" onclick="this.parentElement.style.display='none'">Принимаю</span>
+            </div>
+          </div>
+        </div>
+        <button class="h-icon-btn">
+          <i class="fas fa-box-open"></i>
+          <span>Заказы <span class="badge-count">0</span></span>
+        </button>
+        <button class="h-icon-btn" id="favorites-btn">
+          <i class="far fa-heart"></i>
+          <span>Избран. <span class="badge-count" id="favorites-count">0</span></span>
+        </button>
+        <button class="h-icon-btn" id="cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Корзина <span class="badge-count" id="cart-count">0</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEVEL 3: DARK GREY NAVIGATION BAR -->
+  <nav class="nav-bar">
+    <ul class="nav-list">
+      <li class="nav-item"><a class="nav-link" href="#">Главная</a></li>
+      <li class="nav-item has-mega">
+        <a class="nav-link" style="border-bottom: 2px solid var(--white);">Категории</a>
+        
+        <!-- MEGA MENU -->
+        <div class="mega-menu">
+          <div class="mega-grid container">
+            <div class="mega-col">
+              <h4>Продовольствие</h4>
+              <a href="#" onclick="filterByCategory('casual')">Продукты питания</a>
+              <a href="#" onclick="filterByCategory('casual')">Сельскохозяйственная продукция</a>
+            </div>
+            <div class="mega-col">
+              <h4>Электроника</h4>
+              <a href="#" onclick="filterByCategory('it')">Компьютерная техника</a>
+              <a href="#" onclick="filterByCategory('it')">Мобильные телефоны</a>
+              <a href="#" onclick="filterByCategory('it')">Электротовары</a>
+            </div>
+            <div class="mega-col">
+              <h4>Мода и стиль</h4>
+              <a href="#" onclick="filterByCategory('casual')">Мебель</a>
+              <a href="#" onclick="filterByCategory('shoes')">Обувь</a>
+              <a href="#" onclick="filterByCategory('casual')">Одежда</a>
+              <a href="#" onclick="filterByCategory('casual')">Очки</a>
+              <a href="#" onclick="filterByCategory('casual')">Сувениры</a>
+              <a href="#" onclick="filterByCategory('casual')">Сумки, кошельки</a>
+              <a href="#" onclick="filterByCategory('casual')">Ювелирные изделия</a>
+              <a href="#" onclick="filterByCategory('casual')">Домашний текстиль, ковры</a>
+              <a href="#" onclick="filterByCategory('uniform')">Лекало</a>
+            </div>
+            <div class="mega-col">
+              <h4>Отдых, спорт и развлечения</h4>
+              <a href="#" onclick="filterByCategory('casual')">Дача и сад</a>
+              <a href="#" onclick="filterByCategory('casual')">Животные и растения</a>
+              <a href="#" onclick="filterByCategory('casual')">Здоровье</a>
+              <a href="#" onclick="filterByCategory('workwear')">Оптика</a>
+              <a href="#" onclick="filterByCategory('casual')">Парфюмерия и косметика</a>
+              <a href="#" onclick="filterByCategory('casual')">Развлечения, досуг</a>
+              <a href="#" onclick="filterByCategory('casual')">Средства личной гигиены</a>
+              <a href="#" onclick="filterByCategory('shoes')">Туризм и спорт</a>
+            </div>
+          </div>
+          <div class="mega-footer" onclick="filterByCategory('all')">Все категории</div>
+        </div>
+      </li>
+      <li class="nav-item has-dropdown">
+        <a class="nav-link" href="#">Торговые сети <i class="fas fa-chevron-down" style="font-size:0.7em; margin-left:5px;"></i></a>
+        <div class="nav-dropdown" style="padding:10px 0; min-width:200px;">
+          <a href="mektep.html" style="color:#000; padding:10px 20px; display:block; font-weight:500;">Школьная форма</a>
+          <a href="spec.html" style="color:#000; padding:10px 20px; display:block; font-weight:500;">Спецодежда</a>
+          <a href="ncdn.html" style="color:#000; padding:10px 20px; display:block; font-weight:500;">NCDN</a>
+        </div>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="about.html">О платформе</a></li>
+      <li class="nav-item has-dropdown">
+        <a class="nav-link" href="#">Каталог</a>
+        <div class="nav-dropdown">
+          <a href="https://zakup.bmcsales.kz/catalog" target="_blank">Оптовый каталог</a>
+          <a href="https://bmcsales.kz/catalog" target="_blank">Розничный каталог</a>
+          <a href="https://halykbazar.kz/" target="_blank">Народный базар</a>
+          <a href="https://bmcsales.kz/catalog" target="_blank">Обновленный каталог</a>
+        </div>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="partners.html">Партнеры</a></li>
+      <li class="nav-item"><a class="nav-link" href="news.html">Новости</a></li>
+      <li class="nav-item"><a class="nav-link" href="https://bmcsales.kz/members?account=17758367260731888&lang=ru" target="_blank">Участники</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Маркет</a></li>
+      <li class="nav-item"><a class="nav-link" href="help.html" style="color:var(--grey-500);"><i class="fas fa-headset" style="margin-right:5px;"></i> Помощь</a></li>
+    </ul>
+  </nav>
+
+
+
+  <!-- COMPANIES SECTION -->
+  <section class="companies-section container scroll-anim fade-up" id="companies" style="margin-top: 40px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px;">
+      <div style="color: var(--grey-400); font-family: var(--font-sans); font-size: 0.9rem;">Главная <i class="fas fa-chevron-right" style="font-size:0.7em; margin: 0 8px;"></i> Партнеры</div>
+      <button style="border: 1px solid var(--grey-200); background: var(--white); color: var(--grey-500); padding: 10px 20px; font-weight: 600; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: var(--transition);">СТАТЬ УЧАСТНИКОМ</button>
+    </div>
+    
+    <div class="company-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+      <div class="company-card">
+        <div class="company-name">ШВЕЙНАЯ ФАБРИКА BMC SALES</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('BMC SALES')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: ШВЕЙНАЯ ФАБРИКА BMC SALES')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">РЫНОК ЦИФРОВОЙ Е-КОМЕРЦИИ</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('E-COMMERCE')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: РЫНОК ЦИФРОВОЙ Е-КОМЕРЦИИ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">ТОО БАЛ ХАЛАЛ ОПТОВАЯ И РОЗНИЧНАЯ П...</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('БАЛ ХАЛАЛ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: ТОО БАЛ ХАЛАЛ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">BASHEYEV ASKER SHARIAZDANOVICH</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('BASHEYEV')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: BASHEYEV')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">КОЖАХМЕТОВ С.К.</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('КОЖАХМЕТОВ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: КОЖАХМЕТОВ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">MEKTEP ALEMI</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('MEKTEP')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: MEKTEP ALEMI')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">ТОО "КУАНЫШ"</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('КУАНЫШ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: ТОО КУАНЫШ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">ТОО КТ "АУЫЛ"</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('АУЫЛ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: ТОО КТ АУЫЛ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">КУЛШИКБАЕВА БЕЙБИТ МАРДИНБАЕВНА</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('КУЛШИКБАЕВА')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: КУЛШИКБАЕВА')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">ЗАЩИТИНСКИЙ ЭЛЕВАТОР</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('ЭЛЕВАТОР')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: ЗАЩИТИНСКИЙ ЭЛЕВАТОР')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">GOLD PRODUCT</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('GOLD PRODUCT')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: GOLD PRODUCT')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">АЛИНААГРО</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('АЛИНААГРО')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: АЛИНААГРО')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">ЦИН-КАЗ</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('ЦИН-КАЗ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: ЦИН-КАЗ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">АХМЕДОВ АХМЕД</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('АХМЕДОВ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: АХМЕДОВ АХМЕД')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">BENCHMARK CONSULTING</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('BENCHMARK')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: BENCHMARK CONSULTING')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">ТОО "МОЛОЧНАЯ ПРОДУКЦИЯ"</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('МОЛОЧНАЯ ПРОДУКЦИЯ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: ТОО МОЛОЧНАЯ ПРОДУКЦИЯ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">КАЗАГРОМАРКЕТИНГ</div>
+        <div class="company-actions">
+          <button class="comp-btn" onclick="filterByCompany('КАЗАГРОМАРКЕТИНГ')">ТОВАРЫ</button>
+          <button class="comp-btn" onclick="mockClick('Профиль: КАЗАГРОМАРКЕТИНГ')">ПРОФИЛЬ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- NEWSLETTER FOOTER SECTION -->
+  <section class="newsletter-section scroll-anim fade-up">
+    <div class="container">
+      <h2 data-i18n="nl_title">ПОДПИШИТЕСЬ НА НАШИ НОВОСТИ</h2>
+      <p data-i18n="nl_desc">Получите эксклюзивный доступ к новым коллекциям и скидку 10% на первый заказ.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); window.showToast('Спасибо за подписку!');">
+        <input type="email" required placeholder="Введите ваш email адрес..." data-i18n="nl_placeholder">
+        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- INTEREST SECTION -->
+  <section class="interest-section scroll-anim fade-up">
+    <div class="container">
+      <h2 class="interest-title">Возможно вас заинтересует...!</h2>
+      <div class="interest-grid">
+        <a href="#" class="interest-card" style="background-image:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=500&q=80')">
+          <div class="ic-overlay"></div>
+          <div class="ic-content"><i class="fas fa-book-reader" style="font-size:2rem;margin-bottom:10px;"></i><br>Учись с умом с Библиотекой!</div>
+        </a>
+        <a href="#" class="interest-card" style="background-image:url('https://images.unsplash.com/photo-1543353071-873f17a7a088?w=500&q=80')">
+          <div class="ic-overlay"></div>
+          <div class="ic-content"><i class="fas fa-utensils" style="font-size:2rem;margin-bottom:10px;"></i><br>Ешь не думая с Столовой!</div>
+        </a>
+        <a href="#" class="interest-card" style="background-image:url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=500&q=80')">
+          <div class="ic-overlay"></div>
+          <div class="ic-content"><i class="fas fa-briefcase" style="font-size:2rem;margin-bottom:10px;"></i><br>Найди работу своей мечты!</div>
+        </a>
+        <a href="#" class="interest-card" style="background-image:url('https://images.unsplash.com/photo-1614064641936-3b2e5cc8f3e5?w=500&q=80')">
+          <div class="ic-overlay"></div>
+          <div class="ic-content"><i class="fas fa-shield-alt" style="font-size:2rem;margin-bottom:10px;"></i><br>Безопасность с BMC СМБР!</div>
+        </a>
+        <a href="#" class="interest-card" style="background-image:url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&q=80')">
+          <div class="ic-overlay"></div>
+          <div class="ic-content"><i class="fas fa-file-alt" style="font-size:2rem;margin-bottom:10px;"></i><br>Проверь свои знания в Exams!</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN FOOTER -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>Товаропроводящие сети на BMC Sales</h3>
+        <p>Платформа предоставляет услуги по созданию онлайн-магазинов и <strong style="color:var(--white);">товаропроводящих сетей для успешной продажи продукции партнеров</strong></p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-vk"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Мобильное приложение</h3>
+        <div class="app-buttons">
+          <a href="#" class="app-btn"><i class="fab fa-apple"></i><div><span>Скоро на</span><br><strong>App Store</strong></div></a>
+          <a href="#" class="app-btn"><i class="fab fa-google-play"></i><div><span>ДОСТУПНО НА</span><br><strong>Google Play</strong></div></a>
+        </div>
+        <a href="#" class="profile-btn-footer">ВАШ ПРОФИЛЬ</a>
+      </div>
+      <div class="footer-col">
+        <h3>Статистика сайта</h3>
+        <table class="stat-table">
+          <tr><td>За месяц</td><td><span class="stat-bar"><span class="sb-fill" style="width:100%"></span><span class="sb-text">260</span></span></td></tr>
+          <tr><td>За неделю</td><td><span class="stat-bar"><span class="sb-fill" style="width:40%"></span><span class="sb-text">94</span></span></td></tr>
+          <tr><td>Вчера</td><td><span class="stat-bar"><span class="sb-fill" style="width:15%"></span><span class="sb-text">23</span></span></td></tr>
+          <tr><td>Сегодня</td><td><span class="stat-bar"><span class="sb-fill" style="width:5%"></span><span class="sb-text">7</span></span></td></tr>
+          <tr><td>Онлайн</td><td><span class="stat-bar"><span class="sb-fill" style="width:2%"></span><span class="sb-text">4</span></span></td></tr>
+        </table>
+        <!-- Placeholder for counter -->
+        <div style="background:var(--white); padding:5px; width:fit-content; border-radius:3px; margin-top:10px;"><img src="https://zero.kz/v.gif?id=639" alt="counter" style="display:block; height:31px;"></div>
+      </div>
+      <div class="footer-col">
+        <h3>Статистика платформы</h3>
+        <table class="stat-table">
+          <tr><td>За месяц</td><td><span class="stat-bar"><span class="sb-fill" style="width:100%"></span><span class="sb-text">77282</span></span></td></tr>
+          <tr><td>За неделю</td><td><span class="stat-bar"><span class="sb-fill" style="width:30%"></span><span class="sb-text">19075</span></span></td></tr>
+          <tr><td>Вчера</td><td><span class="stat-bar"><span class="sb-fill" style="width:10%"></span><span class="sb-text">3606</span></span></td></tr>
+          <tr><td>Сегодня</td><td><span class="stat-bar"><span class="sb-fill" style="width:2%"></span><span class="sb-text">941</span></span></td></tr>
+          <tr><td>Онлайн</td><td><span class="stat-bar"><span class="sb-fill" style="width:1%"></span><span class="sb-text">112</span></span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container bottom-flex">
+        <div class="bottom-links">
+          <a href="#">О платформе</a>
+          <a href="#">Участники</a>
+          <a href="#">Партнеры</a>
+          <a href="#">Поддержка и обслуживание клиентов</a>
+          <a href="#">Конфиденциальность</a>
+          <a href="#">Новости</a>
+          <a href="#">Доставка</a>
+          <a href="#">Оплата и Возврат</a>
+        </div>
+      </div>
+      <div class="container copyright-flex">
+        <p>Copyright © BenchMark Consulting 2018-2026. Все права защищены</p>
+        <div class="payment-logos">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-amex"></i>
+          <i class="fab fa-cc-discover"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIDEBAR OVERLAY -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <div id="cart-sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h3 data-i18n="sidebar_cart">КОРЗИНА</h3>
+      <span class="close-sidebar" onclick="closeSidebars()">&times;</span>
+    </div>
+    <div id="cart-list" class="sidebar-content"></div>
+    <div class="sidebar-footer">
+      <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:700; margin-bottom:20px;">
+        <span data-i18n="sidebar_total">Итого:</span>
+        <span id="cart-final-sum">0 ₸</span>
+      </div>
+      <button onclick="checkoutOrder()" class="button button-primary" style="width: 100%;" data-i18n="sidebar_checkout">ОФОРМИТЬ ЗАКАЗ</button>
+    </div>
+  </div>
+
+  <!-- FAVORITES SIDEBAR -->
+  <div id="favorites-sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h3 data-i18n="sidebar_fav">ИЗБРАННОЕ</h3>
+      <span class="close-sidebar" onclick="closeSidebars()">&times;</span>
+    </div>
+    <div id="favorites-list" class="sidebar-content"></div>
+  </div>
+
+  <!-- NIKE-LEVEL PRODUCT MODAL -->
+  <div id="product-modal" class="modal">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      
+      <div class="modal-grid">
+        <div class="modal-gallery">
+          <div class="gallery-thumbnails" id="gallery-thumbnails"></div>
+          <div class="gallery-main"><img id="modal-main-img" src="" alt=""></div>
+        </div>
+        <div class="modal-details">
+          <div class="modal-category" id="modal-category">CATEGORY</div>
+          <h2 class="modal-title" id="modal-product-name">Product Name</h2>
+          <div class="modal-price" id="modal-product-price">...</div>
+          <div class="reviews-summary">
+            <span class="stars" id="modal-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+            <span style="font-size:0.9rem; color:var(--grey-500); text-decoration:underline; cursor:pointer;" id="modal-reviews-count" data-i18n="modal_reviews">12 Отзывов</span>
+          </div>
+          <p id="modal-product-desc" style="color:var(--grey-500); margin-bottom:30px; line-height:1.6;"></p>
+          <div class="size-header">
+            <span data-i18n="modal_size_title">Выберите размер</span>
+          </div>
+          <div class="modal-size-grid" id="modal-size-grid"></div>
+          <div class="modal-actions">
+            <button id="modal-add-to-cart" class="add-cart-large" data-i18n="modal_add_cart">В КОРЗИНУ</button>
+            <button id="modal-add-to-favorites" class="fav-btn-large"><i class="far fa-heart"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script_new.js"></script>
+</body>
+</html>

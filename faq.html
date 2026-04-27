@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Часто задаваемые вопросы | BMC SALES</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles_new.css">
+    <style>
+        .faq-page { padding: 100px 0; max-width: 800px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid var(--grey-100); padding: 25px 0; cursor: pointer; }
+        .faq-question { font-size: 1.2rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { margin-top: 15px; color: var(--grey-500); line-height: 1.6; display: none; }
+        .faq-item.active .faq-answer { display: block; }
+        .faq-item.active i { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <div class="container faq-page">
+        <h1 style="font-size: 3rem; margin-bottom: 50px; text-align: center;">FAQ</h1>
+        
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Как выбрать правильный размер? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">Мы рекомендуем использовать нашу таблицу размеров, которая доступна в каждой карточке товара. Если вы сомневаетесь, замерьте рост и обхват груди ребенка и сравните с данными в таблице.</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Возможен ли возврат товара? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">Да, вы можете вернуть товар надлежащего качества в течение 14 дней с момента покупки, при условии сохранения бирок и отсутствия следов носки.</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Сколько стоит доставка? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">При заказе на сумму свыше 25,000 тенге доставка по всему Казахстану осуществляется бесплатно. Для заказов на меньшую сумму стоимость рассчитывается автоматически при оформлении.</div>
+        </div>
+
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+            <div class="faq-question">Где я могу забрать свой заказ самостоятельно? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer">Наши пункты самовывоза расположены в крупных городах Казахстана. Точные адреса вы можете увидеть на карте в разделе оформления заказа.</div>
+        </div>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <a href="index.html" style="text-decoration: underline; font-weight: 600;">Вернуться в магазин</a>
+        </div>
+    </div>
+</body>
+</html>

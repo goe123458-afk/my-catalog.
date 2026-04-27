@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Помощь - BMC Sales</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles_new.css" />
+  <script src="script_new.js" defer></script>
+  <style>
+     .help-header { padding:80px 0; background:var(--black); color:var(--white); text-align:center;}
+     .help-header h1 { font-family:var(--font-head); font-size:3.5rem; text-transform:uppercase; margin-bottom:15px;}
+     .help-grid { display:grid; grid-template-columns: 1fr 1fr; gap:80px; margin:80px auto;}
+     
+     .accordion { border:1px solid var(--grey-200); border-radius:8px; overflow:hidden; background:var(--white);}
+     .acc-item { border-bottom:1px solid var(--grey-200); }
+     .acc-item:last-child { border-bottom:none;}
+     .acc-head { padding:25px; background:var(--grey-50); cursor:pointer; font-weight:700; font-size:1.1rem; display:flex; justify-content:space-between; align-items:center; transition:var(--transition); font-family:var(--font-sans);}
+     .acc-head:hover { background:var(--grey-100); }
+     .acc-body { padding:0 25px; max-height:0; overflow:hidden; transition:max-height 0.3s ease; color:var(--grey-800); line-height:1.6;}
+     .acc-item.active .acc-body { padding:25px; max-height:500px;}
+     .acc-item.active .acc-head { background:var(--black); color:var(--white);}
+     
+     .contact-card { background:var(--white); padding:40px; border-radius:8px; border:1px solid var(--grey-100); box-shadow:var(--shadow-md);}
+     .contact-form input, .contact-form textarea { width:100%; border:1px solid var(--grey-200); padding:15px; margin-bottom:20px; border-radius:4px; font-family:var(--font-sans); background:transparent; color:var(--black); outline:none; font-size:1rem;}
+     .contact-form input:focus, .contact-form textarea:focus { border-color:var(--black);}
+     .contact-btn { background:var(--black); color:var(--white); border:none; padding:18px 30px; border-radius:4px; font-weight:bold; font-size:1.1rem; cursor:pointer; width:100%; text-transform:uppercase; transition:var(--transition);}
+     .contact-btn:hover { background:var(--grey-800);}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header-main" style="padding:20px 0; border-bottom:1px solid #333;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="logo-area"><i class="fas fa-snowflake"></i><span>BMC Sales</span></a>
+      <a href="index.html" style="color:var(--white); font-weight:bold; text-decoration:none;"><i class="fas fa-home"></i> Главная</a>
+    </div>
+  </header>
+
+  <div class="help-header">
+     <div class="container">
+        <h1>Служба поддержки</h1>
+        <p style="font-size:1.2rem; color:var(--grey-300);">Мы здесь, чтобы помочь. Найдите ответы в FAQ или свяжитесь с нами напрямую.</p>
+     </div>
+  </div>
+
+  <div class="container help-grid">
+     <div>
+        <h2 style="font-size:2rem; font-family:var(--font-sans); text-transform:none; margin-bottom:30px;">Частые вопросы</h2>
+        <div class="accordion">
+           <div class="acc-item active" onclick="this.classList.toggle('active')">
+              <div class="acc-head">Как работает защита покупателей? <i class="fas fa-chevron-down"></i></div>
+              <div class="acc-body">Мы тщательно проверяем всех продавцов перед допуском на площадку. При возникновении споров средства блокируются до полного разрешения ситуации независимой командой BenchMark Consulting.</div>
+           </div>
+           <div class="acc-item" onclick="this.classList.toggle('active')">
+              <div class="acc-head">Как стать продавцом на платформе? <i class="fas fa-chevron-down"></i></div>
+              <div class="acc-body">Перейдите в раздел "Для продавцов" и оставьте заявку. Инфраструктура полностью готова, вы сможете начать продажи без затрат на разработку своего магазина.</div>
+           </div>
+           <div class="acc-item" onclick="this.classList.toggle('active')">
+              <div class="acc-head">Могу ли я оплатить заказ через Kaspi QR? <i class="fas fa-chevron-down"></i></div>
+              <div class="acc-body">Да, платформа поддерживает Kaspi QR, а также банковские карты и оплату со счета BMC (Универсальный платежный интегратор). Выбор доступен при оформлении заказа в корзине.</div>
+           </div>
+           <div class="acc-item" onclick="this.classList.toggle('active')">
+              <div class="acc-head">Какие сроки возврата товара? <i class="fas fa-chevron-down"></i></div>
+              <div class="acc-body">По правилам маркетплейса возврат осуществляется в течение 14 дней с момента получения товара, при условии сохранения его товарного вида.</div>
+           </div>
+        </div>
+     </div>
+     
+     <div>
+        <div class="contact-card">
+           <h2 style="font-size:1.8rem; font-family:var(--font-sans); text-transform:none; margin-bottom:10px;">Свяжитесь с нами</h2>
+           <p style="color:var(--grey-500); margin-bottom:30px;">Оставьте запрос, и наша команда ответит вам в течение часа.</p>
+           <form class="contact-form" onsubmit="event.preventDefault(); document.getElementById('cf-btn').innerText='ОТПРАВЛЕНО!'; document.getElementById('cf-btn').style.background='#4CAF50';">
+              <input type="text" placeholder="Ваше имя" required>
+              <input type="email" placeholder="Email" required>
+              <textarea rows="5" placeholder="Опишите вашу проблему..." required></textarea>
+              <button type="submit" id="cf-btn" class="contact-btn">Отправить запрос</button>
+           </form>
+        </div>
+     </div>
+  </div>
+</body>
+</html>

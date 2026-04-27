@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - BMC Sales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles_new.css">
+</head>
+<body style="background: var(--grey-50);">
+
+    <!-- HEADER (Minimal version for product page) -->
+    <header class="main-header" style="position: sticky; top: 0; z-index: 1000;">
+        <div class="header-main" style="border-bottom: 1px solid var(--grey-100);">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: var(--black);">BMC<span>Sales</span></a>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <a href="index.html" style="color: var(--black); text-decoration: none; font-weight: 600;">Вернуться в каталог</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <!-- BREADCRUMBS -->
+        <div style="font-size: 0.85rem; color: var(--grey-500); margin-bottom: 30px; font-weight: 500;">
+            <a href="index.html" style="text-decoration:none; color:inherit;">Главная</a> <span style="margin:0 5px;">/</span> 
+            <a href="index.html" style="text-decoration:none; color:inherit;">Каталог</a> <span style="margin:0 5px;">/</span> 
+            <span id="bc-category" style="color:inherit;">...</span> <span style="margin:0 5px;">/</span> 
+            <span id="bc-name" style="color:var(--black);">...</span>
+        </div>
+
+        <div id="product-container" style="display: flex; flex-direction: column; md:flex-row; gap: 50px; background: var(--white); padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+            <div style="text-align: center; font-size: 1.2rem; color: var(--grey-500); width: 100%;">Загрузка товара...</div>
+        </div>
+    </main>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script>
+        const fallBackImg = "https://placehold.co/600x600/f5f5f5/111111?text=PREMIUM+ITEM";
+        
+        async function loadProduct() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const container = document.getElementById('product-container');
+            
+            if (!id) {
+                container.innerHTML = '<div style="text-align:center; padding: 50px;"><h2>Товар не найден</h2><a href="index.html" class="button button-primary">В каталог</a></div>';
+                return;
+            }
+
+            let p = null;
+
+            try {
+                if (Backend.isReal) {
+                    const db = firebase.firestore();
+                    const doc = await db.collection("products").doc(id).get();
+                    if (doc.exists) {
+                        p = { id: doc.id, ...doc.data() };
+                    }
+                } else {
+                    // MOCK FROM LOCALSTORAGE OR JSON
+                    const mockProducts = JSON.parse(localStorage.getItem('bmc_mock_products'));
+                    if (mockProducts) {
+                        p = mockProducts.find(x => x.id === id);
+                    }
+                    if (!p) {
+                        const res = await fetch('mektepforma_400_products (1).json');
+                        const data = await res.json();
+                        p = data.find(x => x.id == id);
+                    }
+                }
+
+                if (!p) {
+                    container.innerHTML = '<div style="text-align:center; padding: 50px;"><h2>Товар не найден</h2><a href="index.html" class="button button-primary">В каталог</a></div>';
+                    return;
+                }
+
+                // Normalizing product data
+                const name = p.name_ru || p.name || 'Товар';
+                const price = p.price || 0;
+                const desc = p.description_ru || p.description || 'Описание отсутствует';
+                const images = p.images && p.images.length > 0 ? p.images : [fallBackImg, fallBackImg];
+                
+                document.title = name + " - BMC Sales";
+                document.getElementById('bc-category').innerText = p.category || 'Каталог';
+                document.getElementById('bc-name').innerText = name;
+
+                container.style.flexDirection = window.innerWidth > 768 ? 'row' : 'column';
+                
+                container.innerHTML = `
+                    <div style="flex: 1; min-width: 0;">
+                        <img id="main-img" src="${images[0]}" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--grey-50);">
+                        <div style="display: flex; gap: 10px; margin-top: 15px; overflow-x: auto;">
+                            ${images.map(img => `<img src="${img}" style="width:80px; height:80px; object-fit:cover; border-radius:4px; cursor:pointer; border:2px solid transparent;" onclick="document.getElementById('main-img').src=this.src" class="thumb">`).join('')}
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 0;">
+                        <div style="color: var(--grey-500); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">${p.category || 'Premium'}</div>
+                        <h1 style="font-size: 2.5rem; margin-top: 0; margin-bottom: 20px; font-weight: 700;">${name}</h1>
+                        <div style="font-size: 1.8rem; font-weight: 800; margin-bottom: 30px;">${price.toLocaleString()} ₸</div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="font-size: 1rem; text-transform: uppercase; margin-bottom: 15px;">Выберите размер</h3>
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                                <button class="btn" style="border:1px solid var(--grey-200); background:transparent;">S</button>
+                                <button class="btn" style="border:1px solid var(--grey-200); background:transparent;">M</button>
+                                <button class="btn" style="border:1px solid var(--grey-200); background:transparent;">L</button>
+                                <button class="btn" style="border:1px solid var(--grey-200); background:transparent;">XL</button>
+                            </div>
+                        </div>
+
+                        <button onclick="addToCart()" class="btn btn-primary" style="width: 100%; padding: 20px; font-size: 1.1rem; text-transform: uppercase; border-radius: 50px;">Добавить в корзину</button>
+                        
+                        <div style="margin-top: 40px; border-top: 1px solid var(--grey-100); padding-top: 30px;">
+                            <h3 style="font-size: 1rem; text-transform: uppercase; margin-bottom: 15px;">Описание</h3>
+                            <p style="color: var(--grey-500); line-height: 1.6;">${desc}</p>
+                        </div>
+                    </div>
+                `;
+
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = `<div style="color:red; text-align:center;">Ошибка: ${err.message}</div>`;
+            }
+        }
+
+        window.addToCart = () => {
+            alert('Товар добавлен в корзину (Симуляция для отдельной страницы)');
+            // In a real flow, this would read the State.cart from localStorage
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProduct);
+    </script>
+</body>
+</html>

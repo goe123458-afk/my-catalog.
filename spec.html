@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Спецодежда BMC Sales</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles_new.css" />
+  <style>
+    body { background: white; margin: 0; padding: 0; font-family: var(--font-sans); }
+    .spec-header { background: #f26522; padding: 15px 0; color: white; }
+    .spec-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+    .spec-logo { display:flex; align-items:center; gap:10px; font-size: 1.2rem; font-weight: 800; line-height: 1.1; text-decoration: none; color: white; }
+    .spec-nav { background: #333; padding: 10px 0; }
+    .spec-nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0 20px; max-width: 1200px; margin: 0 auto; }
+    .spec-nav a { color: #f2f2f2; text-decoration: none; font-size: 0.95rem; }
+    .spec-nav a:hover { color: #f26522; }
+    .cat-box { border: 1px solid #f26522; border-radius: 6px; padding: 40px; text-align: center; color: #f26522; text-decoration: none; display: block; font-weight: bold; font-size: 1.2rem; transition: 0.3s; }
+    .cat-box i { font-size: 2.5rem; margin-bottom: 20px; color: #555; transition: 0.3s; }
+    .cat-box:hover { background: #f26522; color: white; }
+    .cat-box:hover i { color: white; }
+    
+    .cat-box-alt { border: 1px solid #f26522; border-radius: 6px; padding: 40px; text-align: center; color: #333; text-decoration: none; display: block; font-weight: bold; font-size: 1.2rem; transition: 0.3s; }
+    .cat-box-alt i { font-size: 2.5rem; margin-bottom: 20px; color: #555; }
+    .cat-box-alt:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    
+    .promo-card { border-radius: 8px; padding: 30px; color: white; text-decoration: none; position: relative; overflow: hidden; height: 220px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .promo-card h3 { margin: 0; font-size: 1.5rem; margin-bottom: 10px; z-index: 2; position: relative; }
+    .promo-card span { font-size: 0.85rem; text-decoration: underline; z-index: 2; position: relative; }
+    .promo-1 { background: #2C303A; }
+    .promo-2 { background: #F7941D; }
+    .promo-3 { background: #B3E5FC; color: #01579B; }
+  </style>
+</head>
+<body>
+  <div class="spec-header">
+    <div class="spec-container">
+      <a href="index.html" class="spec-logo"><i class="fas fa-snowflake" style="font-size:2.5rem;"></i><div>СПЕЦ.<br>ОДЕЖДА</div></a>
+      <div style="flex:1; max-width:600px; margin:0 30px; display:flex;">
+         <select style="padding:10px; border:none; outline:none; border-radius:4px 0 0 4px;"><option>Товары</option></select>
+         <input type="text" placeholder="Поиск..." style="flex:1; padding:10px; border:none; outline:none;">
+         <button style="border:none; padding:10px 20px; border-radius:0 4px 4px 0; background:white; color:#333; cursor:pointer;"><i class="fas fa-search"></i></button>
+      </div>
+      <div style="display:flex; gap:15px; align-items:center;">
+         <a href="#" style="color:white; margin-left:20px; text-decoration:none;"><i class="far fa-heart"></i> Избран. <span class="badge-count">0</span></a>
+         <a href="#" style="color:white; margin-left:15px; text-decoration:none;"><i class="fas fa-shopping-cart"></i> Корзина <span class="badge-count">0</span></a>
+      </div>
+    </div>
+  </div>
+  <nav class="spec-nav">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="#">Каталог</a></li>
+      <li><a href="#">О нас</a></li>
+      <li><a href="#">Потребителю</a></li>
+      <li><a href="#">Образцы формы</a></li>
+      <li><a href="#">Новости</a></li>
+      <li><a href="#">Контакты</a></li>
+    </ul>
+  </nav>
+  
+  <div class="spec-container" style="flex-direction: column; align-items: stretch; margin-top: 40px; margin-bottom:60px;">
+     <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+        <a href="#" class="cat-box"><i class="fas fa-shopping-cart"></i><br>КАТЕГОРИИ ТОВАРОВ</a>
+        <a href="#" class="cat-box-alt"><i class="fas fa-money-bill-wave"></i><br>ПРОДАВАЕМЫЕ ТОВАРЫ</a>
+        <a href="#" class="cat-box-alt"><i class="fas fa-tags"></i><br>ПОПУЛЯРНЫЕ ТОВАРЫ</a>
+     </div>
+     <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+        <a href="#" class="promo-card promo-1">
+           <h3>ЗАКАЗ<br>ФОРМЫ ДЛЯ<br>СУДОИСПОЛНИТЕЛЕЙ</h3>
+           <span>ЗАКАЗАТЬ СЕЙЧАС ▸</span>
+        </a>
+        <a href="#" class="promo-card promo-2">
+           <h3>ЗАКАЗ<br>ФОРМЫ<br>ШКОЛЫ АЛПАМЫС</h3>
+           <span>ЗАКАЗАТЬ СЕЙЧАС ▸</span>
+        </a>
+        <a href="#" class="promo-card promo-3">
+           <h3 style="color:#01579B;">ЗАКАЗ<br>ФОРМЫ ШКОЛЫ<br>МИРАС</h3>
+           <span style="color:#01579B;">ЗАКАЗАТЬ СЕЙЧАС ▸</span>
+        </a>
+     </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Новости - BMC Sales</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles_new.css" />
+  <script src="script_new.js" defer></script>
+  <style>
+     .news-header { text-align:center; padding:80px 0; background:var(--grey-50); border-bottom:1px solid var(--grey-100);}
+     .news-header h1 { font-size:3.5rem; text-transform:none; margin-bottom:15px; font-family:var(--font-head);}
+     .news-header p { font-size:1.2rem; color:var(--grey-500); max-width:600px; margin:0 auto;}
+     
+     .news-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:40px; margin:60px auto 100px auto;}
+     .news-card { background:var(--white); border-radius:12px; overflow:hidden; box-shadow:var(--shadow-sm); transition:var(--transition); border:1px solid var(--grey-100); display:flex; flex-direction:column;}
+     .news-card:hover { transform:translateY(-10px); box-shadow:var(--shadow-hover); }
+     .news-img { height:240px; background-size:cover; background-position:center; position:relative;}
+     .news-tag { position:absolute; top:20px; left:20px; background:var(--black); color:var(--white); padding:5px 15px; border-radius:50px; font-size:0.75rem; font-weight:bold; text-transform:uppercase;}
+     .news-body { padding:30px; flex:1; display:flex; flex-direction:column;}
+     .news-date { color:var(--grey-500); font-size:0.85rem; margin-bottom:15px; display:block; font-weight:600; }
+     .news-title { font-size:1.4rem; font-weight:800; margin-bottom:20px; font-family:var(--font-sans); text-transform:none; line-height:1.4; color:var(--black);}
+     .news-link { color:var(--black); font-weight:700; text-decoration:none; margin-top:auto; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; display:inline-flex; align-items:center; gap:10px; transition:var(--transition);}
+     .news-link:hover { color:var(--grey-500); gap:15px;}
+  </style>
+</head>
+<body>
+  <!-- Header Match -->
+  <header class="header-main" style="padding:20px 0;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="logo-area"><i class="fas fa-snowflake"></i><span>BMC Sales</span></a>
+      <div style="display:flex; gap:20px; font-weight:bold; color:var(--white);">
+         <a href="index.html" style="text-decoration:none;"><i class="fas fa-home"></i> Вернуться в магазин</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="news-header">
+     <div class="container">
+        <h1>Новости и Обновления</h1>
+        <p>Последние пресс-релизы, интеграции платформ, запуск новых функционалов внутри экосистемы BenchMark Consulting.</p>
+     </div>
+  </div>
+
+  <div class="container news-grid">
+     <div class="news-card">
+        <div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80')">
+           <div class="news-tag">Платформа</div>
+        </div>
+        <div class="news-body">
+           <span class="news-date"><i class="far fa-calendar"></i> 14 Апреля 2026</span>
+           <div class="news-title">Запуск масштабного обновления: Новая система умного поиска и темная тема</div>
+           <a href="#" class="news-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+        </div>
+     </div>
+
+     <div class="news-card">
+        <div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1629853965576-805177cb803a?w=600&q=80')">
+           <div class="news-tag">Партнеры</div>
+        </div>
+        <div class="news-body">
+           <span class="news-date"><i class="far fa-calendar"></i> 10 Апреля 2026</span>
+           <div class="news-title">Интеграция с единой системой Национальной товаропроводящей сети (NCDN)</div>
+           <a href="#" class="news-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+        </div>
+     </div>
+
+     <div class="news-card">
+        <div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80')">
+           <div class="news-tag">Аналитика</div>
+        </div>
+        <div class="news-body">
+           <span class="news-date"><i class="far fa-calendar"></i> 2 Апреля 2026</span>
+           <div class="news-title">Более 1 миллиарда транзакций: как BMC CRM улучшает бизнес продавцов в РК</div>
+           <a href="#" class="news-link">Читать далее <i class="fas fa-arrow-right"></i></a>
+        </div>
+     </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Миграция Базы Данных (Firebase)</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f5f5f5; }
+        .box { background: white; padding: 30px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; }
+        .btn { background: #000; color: #fff; border: none; padding: 15px 30px; font-size: 16px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .btn:hover { background: #333; }
+        #status { margin-top: 20px; font-weight: bold; color: #d0021b; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Загрузка товаров в Firebase Firestore</h1>
+    <p>Этот скрипт прочитает файл <b>mektepforma_400_products (1).json</b> и загрузит все товары в вашу облачную базу данных Firebase (коллекция <code>products</code>).</p>
+    <p style="color: red; font-size: 0.9em;">ВНИМАНИЕ: Запускайте это только ОДИН раз, чтобы не дублировать товары!</p>
+    
+    <button class="btn" onclick="startMigration()">Начать загрузку</button>
+    <div id="status">Ожидание...</div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="firebase-config.js"></script>
+
+<script>
+async function startMigration() {
+    const status = document.getElementById('status');
+    
+    if (!firebase.apps.length) {
+        status.innerHTML = "❌ Ошибка: Firebase не инициализирован. Проверьте firebase-config.js.";
+        return;
+    }
+    
+    const db = firebase.firestore();
+    status.innerHTML = "⏳ Чтение JSON файла...";
+    
+    try {
+        const response = await fetch('mektepforma_400_products (1).json');
+        if (!response.ok) throw new Error("Не удалось найти файл JSON");
+        
+        const products = await response.json();
+        status.innerHTML = `⏳ Найдено ${products.length} товаров. Загрузка в облако...`;
+        
+        let count = 0;
+        const batchSize = 100; // Firebase batch limit is 500
+        
+        // Use a standard loop since batch writes can be complex to setup without knowing data limits
+        for (const p of products) {
+            // Transform category if needed like we did in fetchProducts
+            let category = 'workwear';
+            if(['Рубашки', 'Жилеты', 'Юбки', 'Брюки', 'Пиджаки'].includes(p.category)) category = 'uniform';
+            else if(p.category === 'Спорт форма') category = 'casual';
+            else if(p.category === 'Аксессуары') category = 'shoes';
+
+            const prodDoc = {
+                name_ru: p.name,
+                name_kz: p.name_kz || p.name,
+                name_en: p.name,
+                price: p.price,
+                b2bPrice: p.wholesalePrice || Math.round(p.price * 0.7),
+                category: category,
+                originalCategory: p.category,
+                size: p.size || null,
+                tag: p.tag || null,
+                stock: p.stocks ? p.stocks.reduce((acc, curr) => acc + curr.count, 0) : 10,
+                description_ru: p.description || '',
+                description_kz: p.description_kz || '',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            await db.collection("products").add(prodDoc);
+            count++;
+            if (count % 10 === 0) {
+                status.innerHTML = `⏳ Загружено ${count} из ${products.length}...`;
+            }
+        }
+        
+        status.innerHTML = `✅ Успешно! Все ${products.length} товаров загружены в Firebase Firestore. Теперь вы можете использовать админку.`;
+        status.style.color = "green";
+        
+    } catch (err) {
+        status.innerHTML = "❌ Произошла ошибка: " + err.message;
+        console.error(err);
+    }
+}
+</script>
+</body>
+</html>
